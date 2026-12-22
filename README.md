@@ -1,24 +1,42 @@
-# Voice Studio 2.0
+# Voice Studio 2.1.0
 
-Python 3.12, Streamlit, Edge TTS e gateway FreeLLMAPI opcional.
+Aplicação Streamlit para escrever roteiros, ouvir prévias de voz e exportar narrações em MP3, WAV ou OGG. O Edge TTS permite começar sem chave. O FreeLLMAPI é opcional e oferece outros modelos de voz e um assistente de texto em português brasileiro.
 
-## Windows (PowerShell)
+**A síntese exige rede.** O texto é enviado ao serviço escolhido. O assistente usa o gateway mesmo quando a narração usa Edge. Use conteúdo que possa compartilhar com esses serviços e confira as cotas e condições de uso de cada provedor. A integração com Edge TTS é não oficial.
 
-```powershell
-Copy-Item .env.example .env
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address=127.0.0.1
+## Início rápido com Docker Compose
+
+Na raiz do projeto, crie o arquivo de ambiente se ele ainda não existir.
+
+**Linux e macOS**
+
+```sh
+test -f .env || cp .env.example .env
+docker compose up -d --build
+docker compose ps
 ```
 
-No Windows nativo, ajuste FREELLMAPI_BASE_URL para http://localhost:3001/v1 se o gateway estiver na máquina local. O FFmpeg é fornecido por imageio-ffmpeg se não estiver instalado.
+**Windows com PowerShell**
 
-## Docker
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up -d --build
+docker compose ps
+```
 
-Copie .env.example para .env (PowerShell: Copy-Item .env.example .env; Linux: cp .env.example .env). Execute `docker compose up -d --build`. Acesse http://localhost:8501. O endereço host.docker.internal funciona para serviços acessíveis pelo host; ajuste porta e endereço conforme sua instalação. Em rede Docker compartilhada use o DNS real do gateway. Em Coolify use Dockerfile, porta 8501 e health check /_stcore/health, configure variáveis no painel e proteja o acesso.
+Abra [o estúdio local](http://127.0.0.1:8501). Escolha **Edge TTS**, selecione **pt-BR** e clique em **Testar voz**. Em **Texto da narração**, digite “Hoje vamos testar nossa primeira narração.” Clique em **Gerar narração**, ouça o resultado e use **Exportar áudio**.
 
-## Gateway
+Para encerrar, execute `docker compose down`. As preferências ficam em `./storage`. Se aparecer um aviso ao salvar, confira as [permissões do volume](docs/instalacao.md#permissões-do-volume).
 
-Cadastre as chaves dos provedores no FreeLLMAPI e use apenas a chave unificada no .env. Configure URL terminada em /v1, ID real do modelo de áudio e voz. Consulte modelos pela interface; a lista pode incluir modelos de texto. O endpoint deve devolver áudio binário WAV ou outro formato reconhecido pelo FFmpeg. Instruções de estilo são opcionais e podem ser rejeitadas por alguns provedores. Não há fallback automático entre Edge e gateway. Limites de texto e cotas dependem do provedor. O modelo de chat também deve ser válido no gateway.
+## Documentação
 
-Não exponha a aplicação sem autenticação externa. Textos são enviados ao provedor escolhido. Não envie segredos. Não há armazenamento permanente de áudio. Não publique .env. Edge TTS é não oficial. Verifique licenças comerciais e cotas dos provedores.
+| Objetivo | Guia |
+| --- | --- |
+| Instalar com Python 3.12 ou Docker, configurar o gateway e publicar | [Instalação e operação](docs/instalacao.md) |
+| Escolher vozes, editar roteiros, exportar e resolver erros | [Manual de uso](docs/uso.md) |
+| Entender módulos, chamadas HTTP e arquivos JSON | [Arquitetura e contratos](docs/arquitetura.md) |
+| Relatar problemas, propor alterações e enviar código | [Como contribuir](CONTRIBUTING.md) |
+| Verificar mudanças antes da revisão | [Plano de testes](docs/testes.md) |
+| Consultar regras de convivência ou comunicar falhas em privado | [Código de conduta](CODE_OF_CONDUCT.md) e [Segurança](SECURITY.md) |
+
+O repositório ainda não inclui uma licença de distribuição. Consulte o responsável antes de redistribuir o código ou as amostras de voz.
