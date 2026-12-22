@@ -24,7 +24,7 @@ Com o gateway configurado, expanda **Assistente de roteiro com IA**. Use **Atual
 
 Escolha uma ação e informe o assunto ou texto em até 20.000 caracteres. Para experimentar, selecione **Gerar roteiro a partir do assunto** e escreva “Explique a diferença entre som e silêncio em três frases”. Para revisar material existente, há ações de gramática, fluidez, adaptação didática ou profissional, simplificação e pontuação.
 
-Clique em **Processar com IA**, revise e edite **Resultado**. Copie o roteiro antigo se quiser mantê-lo. **Usar resultado na narração** substitui o conteúdo do editor. A geração de áudio é uma etapa separada.
+Clique em **Processar com IA**, revise e edite **Resultado**. Copie o roteiro antigo se quiser mantê-lo. **Usar resultado na narração** substitui o conteúdo do editor e mantém apenas os primeiros 20.000 caracteres. A geração de áudio é uma etapa separada.
 
 ## Preferências
 
