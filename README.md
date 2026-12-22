@@ -39,4 +39,10 @@ Para encerrar, execute `docker compose down`. As preferências ficam em `./stora
 | Verificar mudanças antes da revisão | [Plano de testes](docs/testes.md) |
 | Consultar regras de convivência ou comunicar falhas em privado | [Código de conduta](CODE_OF_CONDUCT.md) e [Segurança](SECURITY.md) |
 
-O repositório ainda não inclui uma licença de distribuição. Consulte o responsável antes de redistribuir o código ou as amostras de voz.
+## Licença
+
+Copyright © 2026 fabiopasilva1
+
+O código e a documentação original do Voice Studio são distribuídos sob a [GNU Affero General Public License, versão 3](LICENSE), exclusivamente nessa versão (`AGPL-3.0-only`). Você pode usar, modificar e redistribuir o projeto, inclusive comercialmente, conforme os termos da licença. O software é fornecido sem garantia, nos limites permitidos pela legislação aplicável.
+
+Se você modificar o programa e permitir que usuários interajam com essa versão pela rede, ofereça a eles acesso gratuito e visível ao código-fonte correspondente. Consulte o [guia de licenciamento](docs/licenca.md) para publicar uma versão modificada e verificar o tratamento de áudios e serviços externos.

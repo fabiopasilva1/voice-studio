@@ -31,6 +31,7 @@ Abra [127.0.0.1 na porta 8501](http://127.0.0.1:8501). Encerre com Ctrl+C. O con
 | Variável | Efeito |
 | --- | --- |
 | `VOICE_STUDIO_PORT` | Porta do host no Compose, padrão 8501. Na execução nativa, use a opção `--server.port`. |
+| `VOICE_STUDIO_SOURCE_URL` | Link de código-fonte da barra lateral. Por padrão, aponta para o repositório original. Em versões modificadas, siga o [guia de licenciamento](licenca.md). |
 | `VOICE_STUDIO_STORAGE_DIR` | Diretório de preferências. Por padrão, pasta `storage` ao lado de `preferences.py`. Na imagem, `/app/storage`. |
 | `FREELLMAPI_BASE_URL` | URL base do gateway com o prefixo da API, normalmente `/v1`. |
 | `FREELLMAPI_API_KEY` | Chave unificada do gateway. Mantenha as chaves individuais dos provedores no FreeLLMAPI. |

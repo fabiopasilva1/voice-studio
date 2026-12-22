@@ -6,6 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+COPY LICENSE ./
 COPY requirements.txt .
 
 RUN apt-get update \

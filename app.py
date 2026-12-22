@@ -1,4 +1,5 @@
 import asyncio
+import os
 from typing import Any
 
 import edge_tts
@@ -716,6 +717,14 @@ def render_sidebar(
         st.divider()
 
         st.caption(f"{APP_NAME} — v{APP_VERSION}")
+        source_url = os.getenv("VOICE_STUDIO_SOURCE_URL", "").strip() or (
+            "https://github.com/fabiopasilva1/voice-studio"
+        )
+        st.caption(
+            "© 2026 fabiopasilva1 · Sem garantia  \n"
+            "[AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.txt) · "
+            f"[Código-fonte]({source_url})"
+        )
 
     return settings
 # =========================================================

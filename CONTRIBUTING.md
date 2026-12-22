@@ -29,3 +29,9 @@ Pesquise nas [issues](https://github.com/fabiopasilva1/voice-studio/issues) se o
 ## Revisão e aceite
 
 Quem revisa deve reproduzir o cenário principal, conferir o tratamento de falhas, a compatibilidade dos arquivos existentes e o impacto sobre privacidade e instalação. Para correções, verifique se o cenário falhava antes e passa depois. Solicite ajustes com exemplos concretos. Antes de integrar, confirme que os critérios da proposta foram atendidos, as pendências relevantes foram resolvidas e a documentação acompanha a mudança.
+
+## Licença das contribuições
+
+Ao enviar uma contribuição para o código ou a documentação, você concorda em disponibilizá-la sob a [AGPL-3.0-only](LICENSE). Mantenha os avisos de autoria existentes. Inclua apenas material que tenha direito de compartilhar nesses termos e identifique a origem e a licença de componentes de terceiros.
+
+Se publicar uma versão modificada na rede, siga o [guia de licenciamento](docs/licenca.md) para oferecer o código correspondente aos usuários.
