@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "voice_groups": {
+    "gemini": [
+      {
+        "id": "Kore",
+        "name": "Kore",
+        "gender": "female"
+      },
+      {
+        "id": "Charon",
+        "name": "Charon",
+        "gender": "male"
+      },
+      {
+        "id": "Aoede",
+        "name": "Aoede",
+        "gender": "female"
+      },
+      {
+        "id": "Puck",
+        "name": "Puck",
+        "gender": "male"
+      },
+      {
+        "id": "Zephyr",
+        "name": "Zephyr",
+        "gender": "female"
+      },
+      {
+        "id": "Fenrir",
+        "name": "Fenrir",
+        "gender": "male"
+      }
+    ]
+  },
+  "model_voice_groups": {
+    "gemini-3.8-flash-tts": "gemini",
+    "gemini-3.8-flash-lite-tts": "gemini",
+    "gemini-3.1-flash-tts-preview": "gemini",
+    "gemini-2.5-flash-preview-tts": "gemini"
+  },
+  "validated_voices": {
+    "gemini-3.8-flash-tts": {
+      "Kore": {
+        "validated": true,
+        "languages": ["pt-BR"]
+      },
+      "Charon": {
+        "validated": true,
+        "languages": ["pt-BR"]
+      }
+    }
+  }
+}

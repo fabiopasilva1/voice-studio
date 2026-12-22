@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "auto",
+      "name": "Seleção automática",
+      "provider": "FreeLLMAPI",
+      "validated": false
+    },
+    {
+      "id": "gemini-3.8-flash-tts",
+      "name": "Gemini 3.8 Flash TTS",
+      "provider": "Google",
+      "validated": true
+    },
+    {
+      "id": "gemini-3.8-flash-lite-tts",
+      "name": "Gemini 3.8 Flash Lite TTS",
+      "provider": "Google",
+      "validated": false
+    },
+    {
+      "id": "gemini-3.1-flash-tts-preview",
+      "name": "Gemini 3.1 Flash TTS Preview",
+      "provider": "Google",
+      "validated": false
+    },
+    {
+      "id": "gemini-2.5-flash-preview-tts",
+      "name": "Gemini 2.5 Flash TTS Preview",
+      "provider": "Google",
+      "validated": false
+    },
+    {
+      "id": "simba-3.5",
+      "name": "Simba 3.5",
+      "provider": "Speechify",
+      "validated": false
+    },
+    {
+      "id": "simba-3.2",
+      "name": "Simba 3.2",
+      "provider": "Speechify",
+      "validated": false
+    },
+    {
+      "id": "simba-3.0",
+      "name": "Simba 3.0",
+      "provider": "Speechify",
+      "validated": false
+    },
+    {
+      "id": "voxtral-mini-tts-3-0",
+      "name": "Voxtral Mini TTS 3.0",
+      "provider": "Mistral",
+      "validated": false
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro TTS",
+      "provider": "Free.ai",
+      "validated": false
+    },
+    {
+      "id": "melotts",
+      "name": "MeloTTS",
+      "provider": "Free.ai",
+      "validated": false
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox TTS",
+      "provider": "Free.ai",
+      "validated": false
+    },
+    {
+      "id": "qwen3-tts",
+      "name": "Qwen3 TTS",
+      "provider": "Free.ai",
+      "validated": false
+    },
+    {
+      "id": "vibevoice",
+      "name": "VibeVoice",
+      "provider": "Free.ai",
+      "validated": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+services:
+  voice-studio:
+    build: .
+    restart: unless-stopped
+
+    ports:
+      - '127.0.0.1:${VOICE_STUDIO_PORT:-8501}:8501'
+
+    mem_limit: 512m
+    cpus: 0.5
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./storage:/app/storage
+
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+
+    networks:
+      - default
+      - freellmapi_network
+
+networks:
+  freellmapi_network:
+    external: true
+    name: freellmapi_default

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "preferences": {
+    "engine": "Edge TTS",
+    "tts_provider": "Todos",
+    "tts_model": "gemini-3.8-flash-tts",
+    "tts_voice": "Charon",
+    "edge_locale": "pt-BR",
+    "edge_voice": "pt-BR-AntonioNeural",
+    "rate": 15,
+    "pitch": 0,
+    "volume": 0,
+    "format": "mp3",
+    "chat_model": "auto",
+    "script_task": "Adaptar para narração profissional"
+  }
+}
