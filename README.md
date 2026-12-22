@@ -26,6 +26,8 @@ docker compose ps
 
 Abra [o estúdio local](http://127.0.0.1:8501). Escolha **Edge TTS**, selecione **pt-BR** e clique em **Testar voz**. Em **Texto da narração**, digite “Hoje vamos testar nossa primeira narração.” Clique em **Gerar narração**, ouça o resultado e use **Exportar áudio**.
 
+Para acessar pela rede, configure `VOICE_STUDIO_HOST` no `.env`. Confira as [opções de endereço e porta](docs/instalacao.md#endereço-de-escuta).
+
 Para encerrar, execute `docker compose down`. As preferências ficam em `./storage`. Se aparecer um aviso ao salvar, confira as [permissões do volume](docs/instalacao.md#permissões-do-volume).
 
 ## Documentação

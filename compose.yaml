@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - '127.0.0.1:${VOICE_STUDIO_PORT:-8501}:8501'
+      - '${VOICE_STUDIO_HOST:-127.0.0.1}:${VOICE_STUDIO_PORT:-8501}:8501'
 
     mem_limit: 512m
     cpus: 0.5

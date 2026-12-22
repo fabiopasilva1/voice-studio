@@ -30,6 +30,7 @@ Abra [127.0.0.1 na porta 8501](http://127.0.0.1:8501). Encerre com Ctrl+C. O con
 
 | Variável | Efeito |
 | --- | --- |
+| `VOICE_STUDIO_HOST` | IP de publicação no host do Compose, padrão `127.0.0.1`. Na execução nativa, use `--server.address`. |
 | `VOICE_STUDIO_PORT` | Porta do host no Compose, padrão 8501. Na execução nativa, use a opção `--server.port`. |
 | `VOICE_STUDIO_SOURCE_URL` | Link de código-fonte da barra lateral. Por padrão, aponta para o repositório original. Em versões modificadas, siga o [guia de licenciamento](licenca.md). |
 | `VOICE_STUDIO_STORAGE_DIR` | Diretório de preferências. Por padrão, pasta `storage` ao lado de `preferences.py`. Na imagem, `/app/storage`. |
@@ -37,6 +38,23 @@ Abra [127.0.0.1 na porta 8501](http://127.0.0.1:8501). Encerre com Ctrl+C. O con
 | `FREELLMAPI_API_KEY` | Chave unificada do gateway. Mantenha as chaves individuais dos provedores no FreeLLMAPI. |
 
 O Python carrega o `.env` com python-dotenv e preserva variáveis já definidas no processo. Reinicie o Streamlit após alterações. No Compose, aplique com `docker compose up -d --force-recreate`.
+
+### Endereço de escuta
+
+Para publicar a porta em todas as interfaces IPv4 do host, configure no `.env`
+
+```dotenv
+VOICE_STUDIO_HOST=0.0.0.0
+VOICE_STUDIO_PORT=8501
+```
+
+Aplique com `docker compose up -d` e confira a publicação com `docker compose port voice-studio 8501`. Dentro do contêiner, o Streamlit continua em `0.0.0.0:8501`.
+
+Em outro dispositivo, acesse o IP do servidor, por exemplo `http://192.168.1.20:8501`. Para publicar em uma única interface, use o IP dela em `VOICE_STUDIO_HOST`. Para voltar ao acesso local, use `127.0.0.1` e reaplique o Compose.
+
+A aplicação não exige login. Restrinja o acesso no firewall e use autenticação externa e TLS se houver exposição pública.
+
+Na execução nativa, substitua `--server.address=127.0.0.1` por `--server.address=0.0.0.0` no comando de inicialização.
 
 ### Conectar o FreeLLMAPI
 
@@ -48,12 +66,12 @@ Para desativar a integração, remova URL e chave do ambiente e do `.env` e rein
 
 ## Docker Compose
 
-Siga o [início rápido](../README.md). A imagem inclui FFmpeg. O Compose publica a porta apenas em 127.0.0.1, limita o serviço a 512 MiB e 0,5 CPU e reinicia o contêiner com a política `unless-stopped`.
+Siga o [início rápido](../README.md). A imagem inclui FFmpeg. O Compose publica a porta por padrão em 127.0.0.1, limita o serviço a 512 MiB e 0,5 CPU e reinicia o contêiner com a política `unless-stopped`.
 
 - Valide a configuração com `docker compose config --quiet`.
 - Confira o estado com `docker compose ps` e os eventos com `docker compose logs --tail=80 voice-studio`. Revise os logs antes de compartilhá-los.
 - Após mudanças no código, nas dependências ou nos catálogos, execute `docker compose up -d --build`. Apenas o armazenamento é montado do host.
-- Verifique `http://127.0.0.1:8501/_stcore/health` na porta publicada. O teste verifica o Streamlit. Faça uma prévia para verificar a síntese.
+- Verifique `http://127.0.0.1:8501/_stcore/health` com o IP e a porta publicados. O teste verifica o Streamlit. Faça uma prévia para verificar a síntese.
 
 ### Permissões do volume
 
